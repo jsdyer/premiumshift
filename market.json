@@ -1,0 +1,6 @@
+[
+ {"report":2023, "description":"Average Alberta premium", "url":"https://www.airbfordrivers.ca/wp-content/uploads/2026/06/2023-AIRB-Annual-Market-and-Trends-Report.pdf","sha256":"43287f8e79fc9a32297e971ddec6dd5620b78106060d803c76b472fc7401dd66","amounts":{"2021":1578,"2022":1587}},
+ {"report":2024, "description":"Average Alberta premium", "url":"https://www.airbfordrivers.ca/wp-content/uploads/2026/06/2024-AIRB-Annual-Market-and-Trends-Report.pdf","sha256":"73ac3d9130e2d1864fd6770dc906da4c7ab1b7b14641fe71590670fc8dec1747","amounts":{"2022":1587,"2023":1669}},
+ {"report":2025, "description":"Average Alberta premium", "url":"https://www.airbfordrivers.ca/wp-content/uploads/2026/06/2025-AIRB-Annual-Market-and-Trends-Report.pdf","sha256":"ea7d036d279c26780446ea592b619a8b56f11cb3c9a99c6667e78856562384e1","amounts":{"2023":1668,"2024":1759}},
+ {"report":2026, "description":"Full coverage premium", "url":"https://www.airbfordrivers.ca/wp-content/uploads/2026/08/Annual-Market-Report-2026.pdf","sha256":"4f466691ff014ecb6524eeab6e04ec1afd4d34a7ddfa45f9b78bbbd7abb1bf16","amounts":{"2024":1751,"2025":1903}}
+]

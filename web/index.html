@@ -1,40 +1,59 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Alberta Care-First auto insurance estimates | Premium Shift</title>
+<meta name="description" content="See how Alberta’s Care-First estimates differ for a new driver, an experienced driver, an EV owner or a motorcycle rider. Compare published Alberta premium reports.">
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a> / <strong>Premium Shift</strong><span>By Jeffrey Dyer</span></nav>
+<div class="eyebrow">Alberta &nbsp; / &nbsp; Auto insurance</div>
+<h1>Same driver. Different premium.</h1>
+<p>Alberta’s regulator estimates a 13.7% drop for private passenger vehicles overall. Pick a driver to see how far an individual example can move from that average.</p>
+<small>No account · No tracking · Official sources</small></div></header>
+<main class="wrap">
+<noscript>Enable JavaScript for the comparison or download the <a href="profiles.csv">driver examples</a> and <a href="market.csv">annual reports data</a>.</noscript>
+<section aria-labelledby="task">
+<div class="row"><h2 id="task">Compare two insurance systems</h2><span class="eyebrow">AIRB &nbsp; / &nbsp; September 2026 estimates</span></div>
+<div class="controls"><div><label for="pick">Choose an example</label><select id="pick"></select></div>
+<div><label for="period">Display</label><select id="period"><option value="1">Annual premiums</option><option value="12">Monthly equivalents</option></select></div></div>
+<div class="grid" id="result" aria-live="polite">
+<div class="inset">
+<div class="row"><div id="vehicle" class="eyebrow"></div><span id="profile"></span></div>
+<div id="chart"></div>
+<p class="hint" id="basis"></p>
+</div>
+<div id="ticket">
+<div class="metric">Estimated change</div>
+<strong id="shift" class="number"></strong>
+<strong id="delta"></strong>
+<p id="story"></p>
+</div>
+</div>
+<p class="hint" id="driver"></p>
+<p class="hint">These examples use filings reviewed by the Alberta Automobile Insurance Rate Board (AIRB). A quote or renewal may look different. <a href="https://www.airbfordrivers.ca/wp-content/uploads/2026/09/Care-First-Premium-Impact-by-Profile-.pdf">Read the profiles (PDF)</a> · <a href="profiles.csv" download>Data (CSV)</a></p>
+</section>
+<section><div class="row"><h2>Who sees an increase?</h2><span class="eyebrow">Modelled change · %</span></div>
+<p>Select any row to inspect its assumptions above. The centre line means no change. The 13.7% estimate covers private passenger vehicles. Motorcycle figures are separate.</p>
+<div id="slope" class="bars"></div>
+<p class="hint">Each percentage compares the same driver, coverage and vehicle under the two systems. Differences between rows may reflect several factors at once.</p></section>
+<section><h2>How much can experience matter?</h2>
+<p>Two women, both 45, drive the same model of Honda CR-V the same distance. One has two years of driving experience in the profile, the other has 27. Compare the gaps using the regulator’s annual examples.</p>
+<div class="controls"><button id="old" aria-pressed="false">Court-based</button><button id="new" aria-pressed="true">Care-First</button></div>
+<div id="experience" aria-live="polite"></div>
+</section>
+<section><div class="eyebrow">Historical reports &nbsp; / &nbsp; Alberta</div><h2>What did earlier reports actually say?</h2>
+<p>These published market figures have a different basis from the driver examples. Read both years in the same report to see the comparison the regulator made at the time.</p>
+<div class="controls"><div><label for="edition">Annual report</label><select id="edition"></select></div></div>
+<div id="market" aria-live="polite"></div>
+<p class="hint">A fleet changes as drivers and vehicles change. A shift in its average isn’t the increase a particular policyholder would see. <a href="market.csv" download>Download every captured pair (CSV)</a>.</p></section>
+<section><h2>Looking for your insurer?</h2><p>AIRB has an <a href="https://airbfilings-app.alberta.ca/reportapp/quarterlyRateFilings">approved rate change lookup</a> and a <a href="https://airbfilings-app.alberta.ca/reportapp/comparativeRatingToolPPV">comparison tool for passenger vehicles</a>. Both open on Alberta’s website. An insurer’s approved average rate change may differ from the change on your renewal.</p></section>
+<details><summary>What changes, how we calculated it and where to check</summary>
+<p><a href="https://www.alberta.ca/automobile-insurance-reform">Alberta’s Care-First system</a> applies to accidents on or after January 1, 2027. The reform changes how injured people receive benefits. That date doesn’t tell you when your premium will change. Check your policy and the <a href="https://www.airbfordrivers.ca/articles/getting-ready-for-care-first/">regulator’s explanation</a> for next steps.</p>
+<p>AIRB’s <a href="https://www.airbfordrivers.ca/wp-content/uploads/2026/09/Care-First-Premium-Impact-by-Profile-.pdf">September 2026 profile report</a> gives the private passenger estimate on page 2. Pages 4–5 and 9 describe selected modelled premiums. The regulator averages geographic premiums within each insurer and weights insurers by market share. These examples do not represent actual customers or predict savings.</p>
+<p>We subtract the court-based amount from the Care-First estimate, divide the difference by the court-based amount and round to one decimal percent. Displayed dollar amounts can be rounded in the source. For the electric vehicle, the printed endpoints imply $901 while the narrative says $902. We use the endpoints. Monthly equivalents divide annual figures by 12 before rounding. Payment plans may include fees.</p>
+<p>Page 9 describes both selected motorcycle profiles as increases, although one sentence uses “decrease” for the smaller increase. We retain the stated percentages without estimating missing dollar figures. The printed coverage notes on pages 12 and 14 specify SEF 44 family protection, $1 million liability and deductibles of $1,000 for collision and $500 for comprehensive coverage for these examples.</p>
+<p id="checked"></p><p>All controls run in this browser. No personal information is needed. See <a href="https://www.airbfordrivers.ca/market-and-trends-reports/">all AIRB market reports</a> or the <a href="https://github.com/jsdyer/premiumshift">archived figures and calculations</a>. Independent summary with no regulator endorsement.</p>
+</details>
+<footer><strong>Keep exploring</strong><a href="https://coolcode.ca/carbench/">Car Bench</a><a href="https://coolcode.ca/">CoolCode.ca</a></footer>
+</main></body></html>

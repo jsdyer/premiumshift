@@ -1,0 +1,8 @@
+{
+  "programs": [
+    "collect.py"
+  ],
+  "scope": "Alberta’s Automobile Insurance Rate Board publishes model driver estimates and annual market figures.",
+  "selector": "pick",
+  "source": "https://www.alberta.ca/automobile-insurance-reform"
+}

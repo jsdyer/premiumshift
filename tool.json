@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "premiumshift",
+  "title": "Premium Shift",
+  "description": "See how Alberta’s Care-First insurance estimates vary across drivers and motorcycles. Compare them with earlier market reports.",
+  "category": "money",
+  "tags": [
+    "Alberta",
+    "AIRB",
+    "auto",
+    "insurance",
+    "car",
+    "premiums",
+    "Care-First",
+    "motorcycle"
+  ],
+  "icon": "wallet",
+  "url": "/premiumshift/",
+  "source": "https://github.com/jsdyer/premiumshift",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Alberta’s Automobile Insurance Rate Board publishes model driver estimates and annual market figures.",
+    "cadence": "Weekly source checks"
   }
 }

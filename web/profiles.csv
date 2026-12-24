@@ -1,0 +1,9 @@
+class,vehicle,km_per_year,commute_km_each_way,licence_class,single,driver_training,sef44,liability_cad,collision_deductible_cad,comprehensive_deductible_cad,airb_profile,sex,age,years_licensed,court_based_cad,care_first_estimate_cad,estimated_change_cad,estimated_change_pct
+private_passenger,2018 Honda CR-V EX 4DR AWD,10000,15,5,True,False,True,1000000,1000,500,01,M,20,2,10321,7227,-3094,-30.0
+private_passenger,2018 Honda CR-V EX 4DR AWD,10000,15,5,True,False,True,1000000,1000,500,04,F,20,2,8865,6418,-2447,-27.6
+private_passenger,2018 Honda CR-V EX 4DR AWD,10000,15,5,True,False,True,1000000,1000,500,02,M,45,27,3872,3286,-586,-15.1
+private_passenger,2018 Honda CR-V EX 4DR AWD,10000,15,5,True,False,True,1000000,1000,500,05,F,45,27,3833,3327,-506,-13.2
+private_passenger,2018 Honda CR-V EX 4DR AWD,10000,15,5,True,False,True,1000000,1000,500,11,F,45,2,7910,6238,-1672,-21.1
+private_passenger,2023 Tesla Model Y 75D Long Range,15000,15,5,True,False,True,1000000,1000,500,07,M,40,22,5565,4664,-901,-16.2
+motorcycle,2019 Yamaha YZF R6 ABS,3000,5,6,,,True,1000000,1000,500,01,M,20,3,,,,37.7
+motorcycle,2017 Harley-Davidson FLHTCU,6000,0,6,,,True,1000000,1000,500,02,M,45,22,,,,79.4
