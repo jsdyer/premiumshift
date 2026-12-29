@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-29T21:52:29+00:00",
+  "started_at": "2026-12-29T21:52:28+00:00",
+  "source_scope": "Alberta’s Automobile Insurance Rate Board publishes model driver estimates and annual market figures.",
+  "programs": [
+    "collect.py"
+  ],
+  "sha256": "3e1add78c1bbfd2bd48310692d1c8b03582d776200251abfc3d3b1f2665f5e8f"
+}
