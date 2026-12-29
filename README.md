@@ -22,16 +22,20 @@ Six passenger examples use the printed endpoints on pages 4–5. The Tesla profi
 
 During review we corrected the draft's insurance assumptions. The specific notes beneath the passenger table on printed page 12 and the motorcycle double asterisk on page 14 give these profiles $1 million of liability coverage, a $1,000 collision deductible and a $500 comprehensive deductible. The page 14 single asterisk applies to a different table.
 
-The [AIRB annual market reports](https://www.airbfordrivers.ca/market-and-trends-reports/) contain both a reference year and the year before. The file market.json preserves the publisher's summary labels, figures from 2023–26 releases, direct source URLs and source fingerprints. Reports can vary in wording and values. For example, the 2025 and 2026 reports give different 2024 amounts. The dashboard does not assume a reason for a discrepancy, blend years from different editions or apply changes in these averages to the fixed profiles.
+The [AIRB annual market reports](https://www.airbfordrivers.ca/market-and-trends-reports/) contain both a reference year and the year before. The file market.json preserves the publisher's summary labels, figures from 2023–26 releases, direct source URLs and source fingerprints.
+
+In [the market comparison](https://coolcode.ca/premiumshift/#market-reports), choose the 2026 report. Both figures come from its executive summary. The 2025 average of $1,903 is $152 (8.7%) above the 2024 figure of $1,751. Changes use the earlier year as the denominator and round to one decimal place. The driver profiles have their own assumptions and stay separate.
+
+Select a premium year to compare the figures published for that year across editions. For 2024, the [2025 report](https://www.airbfordrivers.ca/wp-content/uploads/2026/06/2025-AIRB-Annual-Market-and-Trends-Report.pdf#page=4) showed $1,759. The [2026 report](https://www.airbfordrivers.ca/wp-content/uploads/2026/08/Annual-Market-Report-2026.pdf#page=4) showed $1,751. The $8 difference compares two publications covering the same year. The [General Insurance Statistical Agency](https://www.gisa.ca/Documents/View/2167#page=6) describes adjustments and resubmissions. The figures alone do not identify a specific correction or a change of method. With more than two editions the comparison uses the earliest and latest while showing all published amounts.
 
 ## Expand or customize
 
 Run `python3 collect.py` with Python 3.10+ and curl. The collector checks the reviewed profile report's SHA-256, captures new versions of the public report directory's PDF links and records UTC checks. A changed profile PDF requires fresh review. Earlier captures remain intact. Check market.json against new annual editions, including the population, measurement period and coverage. Append the cited published amounts, source label, URL and checksum. For new profile examples, check the exact profile definitions, set vehicle and coverage overrides in collect.py, and add short labels in web/app.js. Keep a distinct class key for each profile number.
 
-Run `python3 build.py` offline to validate the active edition and regenerate web/data.js, web/profiles.csv and web/market.csv. Compare both annual and monthly examples plus a motorcycle index before deploying the reviewed web assets. No input or comparison leaves the browser.
+Use two consecutive premium years per report. Set the optional `summary_page` to the PDF page number of the figures when verified. New reports without a page number open at the beginning. Run `python3 build.py` offline to validate the active edition and regenerate web/data.js, web/profiles.csv and web/market.csv. Compare both annual and monthly examples plus a motorcycle index before deploying the reviewed web assets. No input or comparison leaves the browser.
 
 
-## Expand or customize
+## Build and publish
 
 The website runs locally in the visitor's browser. Public files live in web/. The site's shared navigation and anonymous aggregate counters receive no selected values. The [public dataset](https://coolcode.ca/premiumshift/data.json) is a JSON export of the same values used for the display. See [the last successful check](https://coolcode.ca/premiumshift/status.json) for the UTC check time. Observation dates and report editions are separate.
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -101,7 +102,6 @@ def render_page(page,tool,asset_prefix):
 
 
 def read_data(web):
-    import hashlib
     content=(web/'data.js').read_text().split('=',1)[1].strip().removesuffix(';')
     receipt=json.loads((web/'status.json').read_text())
     if not json.loads(content) or hashlib.sha256(content.encode()).hexdigest()!=receipt['sha256']:
@@ -123,6 +123,10 @@ def build(root=ROOT):
         (stage/'data.json').write_text(read_data(stage)+'\n')
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
+        # A returning visitor must get matching controls, comparison logic and data.
+        for filename in ('style.css', 'data.js', 'market.js', 'app.js'):
+            digest = hashlib.sha256((stage / filename).read_bytes()).hexdigest()[:12]
+            page = page.replace(f'"{filename}"', f'"{filename}?v={digest}"')
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"

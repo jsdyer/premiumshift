@@ -11,6 +11,9 @@ class Evidence(unittest.TestCase):
         self.assertNotIn('template', tool['id'])
         build()
         index=(ROOT/'dist/index.html').read_text()
+        for file in ('data.js', 'market.js', 'style.css', 'app.js'):
+            digest = hashlib.sha256((ROOT/'dist'/file).read_bytes()).hexdigest()[:12]
+            self.assertIn(f'"{file}?v={digest}"', index)
         for t in ['<main','<h1','application/ld+json','tool-metrics.js','data.json','status.json','By Jeffrey Dyer','How CoolCode works', 'https://coolcode.ca/'+tool['id']+'/']:
             self.assertIn(t,index,t)
         self.assertEqual(json.loads((ROOT/'dist/data.json').read_text()),json.loads(verified))

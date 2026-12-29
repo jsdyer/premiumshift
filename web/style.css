@@ -83,3 +83,19 @@ section,details{border-radius:9px}
 @media(max-width:540px){#slope button{grid-template-columns:minmax(0,1fr) auto}#slope .meter{margin:.4rem 0}.controls>div:first-child{flex-basis:100%}.controls>div+div{flex-grow:1}#ticket{padding:1rem}#result{gap:.7rem}}
 
 @media(max-width:640px){select{padding-left:.44rem}.controls>div{min-width:0}}
+#market-reports{scroll-margin-top:5rem}
+#editions{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1.25rem}
+#editions>.row{justify-content:flex-start;margin:1rem 0 .65rem}
+#premium-years{display:flex;gap:.4rem;flex-wrap:wrap}
+#premium-years button{font-weight:700;padding:.45rem .82rem}
+#premium-years button[aria-pressed=true]{background:var(--bold);color:white}
+.report-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:2px}
+.report-pair>div{display:grid;align-content:start;background:var(--paper);padding:.85rem 1rem}
+.report-pair strong{font-size:1.65rem;letter-spacing:-.035em}
+.report-pair span{font-size:.92rem;color:var(--muted)}
+.report-delta{background:var(--bold);color:white;padding:.74rem 1rem;font-weight:650;max-width:none;margin:0;border-radius:0 0 6px 6px}
+@media(max-width:520px){
+ .report-pair>div{grid-template-columns:1fr auto;gap:0 .4rem;align-items:center;padding:.63rem .72rem}
+ .report-pair strong{font-size:1.35rem}
+ .report-pair span{grid-column:1/-1}
+}

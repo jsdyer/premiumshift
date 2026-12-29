@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compare Alberta Care-First auto insurance estimates | Premium Shift</title>
 <meta name="description" content="See how Alberta’s Care-First estimates differ for a new driver, an experienced driver, an EV owner or a motorcycle rider. Compare published Alberta premium reports.">
-<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="market.js"></script><script defer src="app.js"></script></head>
 <body>
 <header><div class="wrap">
 <nav aria-label="Breadcrumb"><a href="https://coolcode.ca/">CoolCode.ca</a> / <strong>Premium Shift</strong><span>By Jeffrey Dyer</span></nav>
@@ -31,7 +31,7 @@
 </div>
 </div>
 <p class="hint" id="driver"></p>
-<p class="hint">These examples use filings reviewed by the Alberta Automobile Insurance Rate Board (AIRB). A quote or renewal may look different. <a href="https://www.airbfordrivers.ca/wp-content/uploads/2026/09/Care-First-Premium-Impact-by-Profile-.pdf">Read the profiles (PDF)</a> · <a href="profiles.csv" download>Data (CSV)</a></p>
+<p class="hint">These examples use filings reviewed by the Alberta Automobile Insurance Rate Board (AIRB). A quote or renewal may look different. <a href="https://www.airbfordrivers.ca/wp-content/uploads/2026/09/Care-First-Premium-Impact-by-Profile-.pdf">Read the profiles (PDF)</a> · <a href="profiles.csv" download>Data (CSV)</a> · <a href="#market-reports">Compare annual market reports</a></p>
 </section>
 <section><div class="row"><h2>Who sees an increase?</h2><span class="eyebrow">Modelled change · %</span></div>
 <p>Select any row to inspect its assumptions above. The centre line means no change. The 13.7% estimate covers private passenger vehicles. Motorcycle figures are separate.</p>
@@ -42,11 +42,18 @@
 <div class="controls"><button id="old" aria-pressed="false">Court-based</button><button id="new" aria-pressed="true">Care-First</button></div>
 <div id="experience" aria-live="polite"></div>
 </section>
-<section><div class="eyebrow">Historical reports &nbsp; / &nbsp; Alberta</div><h2>What did earlier reports actually say?</h2>
-<p>These published market figures have a different basis from the driver examples. Read both years in the same report to see the comparison the regulator made at the time.</p>
+<section id="market-reports" aria-labelledby="market-title"><div class="eyebrow">Alberta &nbsp; / &nbsp; Annual market reports</div><h2 id="market-title">How did average premiums change?</h2>
+<p>Choose one AIRB report to compare the two years it covers. These averages describe Alberta’s private passenger vehicle market. Your renewal may differ.</p>
 <div class="controls"><div><label for="edition">Annual report</label><select id="edition"></select></div></div>
 <div id="market" aria-live="polite"></div>
-<p class="hint">A fleet changes as drivers and vehicles change. A shift in its average isn’t the increase a particular policyholder would see. <a href="market.csv" download>Download every captured pair (CSV)</a>.</p></section>
+<div id="editions" hidden>
+<h3>Why can the same year have two figures?</h3>
+<p>AIRB uses the data available when it prepares each report. Insurers can <a href="https://www.gisa.ca/Documents/View/2167#page=6">correct or resubmit data</a> to the General Insurance Statistical Agency. That can change an earlier average even when the method stays the same.</p>
+<div class="row"><span class="metric" id="year-label">Premium year</span><div id="premium-years" role="group" aria-labelledby="year-label"></div></div>
+<div id="same-year" aria-live="polite" aria-atomic="true"></div>
+<p class="hint">Each figure keeps the report’s own label. The numbers alone can’t tell us what caused a difference. Check each report for any changes in methodology.</p>
+</div>
+<p class="hint"><a href="market.csv" download>Download all annual figures by report (CSV)</a> · <a href="https://www.airbfordrivers.ca/market-and-trends-reports/">AIRB report archive</a></p></section>
 <section><h2>Looking for your insurer?</h2><p>AIRB has an <a href="https://airbfilings-app.alberta.ca/reportapp/quarterlyRateFilings">approved rate change lookup</a> and a <a href="https://airbfilings-app.alberta.ca/reportapp/comparativeRatingToolPPV">comparison tool for passenger vehicles</a>. Both open on Alberta’s website. An insurer’s approved average rate change may differ from the change on your renewal.</p></section>
 <details><summary>What changes, how we calculated it and where to check</summary>
 <p><a href="https://www.alberta.ca/automobile-insurance-reform">Alberta’s Care-First system</a> applies to accidents on or after January 1, 2027. The reform changes how injured people receive benefits. That date doesn’t tell you when your premium will change. Check your policy and the <a href="https://www.airbfordrivers.ca/articles/getting-ready-for-care-first/">regulator’s explanation</a> for next steps.</p>

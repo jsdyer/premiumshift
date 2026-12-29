@@ -37,6 +37,27 @@ with tempfile.TemporaryDirectory() as t, sync_playwright() as p:
         assert not errors,errors
         assert result.inner_text().strip() and 'NaN' not in result.inner_text()
         tab.screenshot(path=out/f'{slug}-{w}.png')
+        tab.locator('a[href="#market-reports"]').click()
+        tab.locator('#edition').select_option(label='2026 · Full coverage premium')
+        annual=tab.locator('#market')
+        same=tab.locator('#same-year')
+        assert '$152 more (+8.7%)' in annual.inner_text()
+        assert '$1,759' not in annual.inner_text()
+        assert '$8 lower' in same.inner_text()
+        assert same.locator('strong').all_inner_texts()==['$1,759','$1,751']
+        assert same.locator('a[href$="#page=4"]').count()==2
+        assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        tab.locator('#market-reports').screenshot(path=out/f'annual-{w}.png')
+        for year,phrase in [('2023','$1 lower'),('2022','unchanged')]:
+            button=tab.locator('#premium-years').get_by_role('button',name=year)
+            button.focus()
+            button.press('Enter')
+            assert button.get_attribute('aria-pressed')=='true'
+            assert phrase in same.inner_text() and '$152 more' in annual.inner_text()
+        tab.locator('#edition').select_option(label='2025 · Average Alberta premium')
+        assert '$91 more' in annual.inner_text() and '$8 lower' in same.inner_text()
+        assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        assert not errors,errors
         tab.close()
     b.close()
     http.shutdown()

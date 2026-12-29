@@ -8,7 +8,8 @@ const names={C01:'20 · Man · CR-V',C04:'20 · Woman · CR-V',C02:'45 · Man ·
 const drivers=Object.fromEntries(['private_passenger','motorcycle'].flatMap(type=>PREMIUM[type].profiles.map(p=>[(type==='motorcycle'?'M':'C')+p.airb_profile,{...PREMIUM[type].common,...p}])));
 const list=Object.keys(drivers);
 $('pick').replaceChildren(...list.map(k=>new Option(names[k],k)));
-const reports=PREMIUM.reports;
+const reports=[...PREMIUM.reports].sort((a,b)=>a.report-b.report);
+const overlaps=sharedPremiumYears(reports);
 $('edition').replaceChildren(...reports.map((r,i)=>new Option(r.report+' · '+r.description,i)).reverse());
 function band(label,amount,scale,shown){
  const b=el('div',''),title=el('span',label),line=el('span',''),fill=el('i','');
@@ -59,20 +60,45 @@ function experience(after){
  const note=el('p','The gap is '+money(a-b)+' a year under the '+(after?'Care-First':'court-based')+' model. Both examples assume 10,000 km a year.');note.className='insight';
  $('experience').replaceChildren(band('2 years licensed',a,max,money(a)),band('27 years licensed',b,max,money(b)),note);
 }
+function reportLink(edition){
+ const link=el('a',edition.report+' report (PDF)');
+ // The executive summaries in these reviewed PDFs all start on PDF page 4.
+ const page=edition.summary_page ?? ([2023,2024,2025,2026].includes(edition.report)?4:null);
+ link.href=edition.url+(page?'#page='+page:'');
+ return link;
+}
+function compareEditions({year,rows,difference}){
+ for(const button of $('premium-years').children)button.setAttribute('aria-pressed',button.textContent===year);
+ const amounts=el('div','');
+ amounts.className='report-pair';
+ for(const {edition,amount} of rows){
+  const item=el('div','');
+  item.append(reportLink(edition),el('strong',money(amount)),el('span',edition.description));
+  amounts.append(item);
+ }
+ const first=rows[0].edition.report,last=rows.at(-1).edition.report;
+ const delta=difference===0?'unchanged':money(difference)+(difference<0?' lower':' higher');
+ const note=el('p','For '+year+', the figure is '+delta+' in the '+last+' report compared with the '+first+' report.');
+ note.className='report-delta';
+ $('same-year').replaceChildren(amounts,note);
+}
+for(const comparison of overlaps){
+ const button=el('button',comparison.year);
+ button.type='button';
+ button.onclick=()=>compareEditions(comparison);
+ $('premium-years').append(button);
+}
+$('editions').hidden=!overlaps.length;
 function market(){
  const selected=reports[+$('edition').value];
- const [[year1,a],[year2,b]]=Object.entries(selected.amounts);
- const high=Math.max(a,b),link=el('a','Open the '+selected.report+' report (PDF)');
- link.href=selected.url;
- const sum=el('p',money(b-a)+(b>a?' more':b===a?' change':' less')+' between '+year1+' and '+year2+' in the '+selected.report+' report. ');
- sum.append(link);
- $('market').replaceChildren(band(year1,a,high,money(a)),band(year2,b,high,money(b)),sum);
- for(const [year,value] of Object.entries(selected.amounts)){
-  const other=reports.find(r=>r.report!==selected.report&&r.amounts[year]!=null&&r.amounts[year]!==value);
-  if(!other)continue;
-  const note=el('p','For '+year+', the '+other.report+' report gives '+money(other.amounts[year])+' and this one gives '+money(value)+'. The wording or data may have changed. We preserve both figures.');
-  note.className='insight';$('market').append(note);
- }
+ const {start,before,end,after,change,percent:rate}=annualChange(selected);
+ const high=Math.max(before,after);
+ const diff=change===0?'No change':money(change)+(change>0?' more':' less')+' ('+percent(rate)+')';
+ const sum=el('p','');
+ sum.append(el('strong',diff),' from '+start+' to '+end+' · ',reportLink(selected));
+ $('market').replaceChildren(band(start,before,high,money(before)),band(end,after,high,money(after)),sum);
+ const match=overlaps.find(item=>Object.hasOwn(selected.amounts,item.year));
+ if(overlaps.length)compareEditions(match||overlaps[0]);
 }
 $('pick').onchange=render;$('period').onchange=render;$('edition').onchange=market;
 $('old').onclick=()=>experience(false);$('new').onclick=()=>experience(true);
